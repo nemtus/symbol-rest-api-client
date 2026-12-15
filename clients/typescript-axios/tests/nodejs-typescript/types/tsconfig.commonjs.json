@@ -1,0 +1,6 @@
+{
+  // `module: commonjs` with TypeScript's own default resolution for it. (On TS 6 that
+  // resolves package.json "exports" with the "require" condition, i.e. axios's index.d.cts.)
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "module": "commonjs" }
+}

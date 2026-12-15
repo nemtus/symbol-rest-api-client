@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node ../../../../scripts/link-dist.mjs && vitest run"
+    "test": "node ../../../../scripts/link-dist.mjs && vitest run",
+    "test:types": "node ../../../../scripts/link-dist.mjs && tsc -p types/tsconfig.commonjs.json && tsc -p types/tsconfig.node10.json && tsc -p types/tsconfig.node16.json && tsc -p types/tsconfig.bundler.json"
   },
   "keywords": [],
   "author": "yasunori-matsuoka <yasunori.matsuoka@gmail.com>",

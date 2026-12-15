@@ -46,6 +46,18 @@ of CI. See "Security: axios floor & monitoring" below.
 3. **Generated API code** (`src/api/`) - Auto-generated, DO NOT edit manually.
 4. **Build outputs** (`dist/`) - Contains CJS, ESM, and CDN bundles. The CDN bundle is self-contained: webpack
    bundles axios into `index.min.js`.
+   - **`build:cjs` passes `--resolvePackageJsonExports false` — keep it.** The package has no
+     `types`/`exports`, so `cjs/**/*.d.ts` is what EVERY TypeScript consumer gets, whatever its
+     `module`/`moduleResolution`. Compiled as `--module commonjs`, TS resolves axios through its
+     `exports` "require" condition (`index.d.cts`, `export = axios` + `namespace axios`), and the
+     declaration emitter then prints inferred return types of the generated `*RoutesApi` methods
+     as `globalAxios.AxiosResponse<...>` (via the default import). That only resolves for
+     consumers that also land on `index.d.cts` (node16/nodenext); under bundler and TS<=5
+     `module: commonjs` (node10) it was 81 x TS2503 (#51). Ignoring `exports` makes the CJS
+     compile see axios's top-level `types` (`index.d.ts`), like the ESM build, so it emits
+     `import("axios").AxiosResponse<...>`, which resolves under every mode. The emitted JS is
+     unchanged, and `dist/cjs` / `dist/esm` declarations are byte-identical. Regression guard:
+     `npm run test:types` in `tests/nodejs-typescript` (see `tests/CLAUDE.md`).
 
 ### Key Components
 - **API Routes** (`src/api/api.ts`) - Generated `*RoutesApi` client classes for each endpoint group.
@@ -80,6 +92,7 @@ npm run test
 # Consumer / live-node tests (each is a separate npm project; build the root first)
 cd tests/nodejs-javascript && npm ci && npm test
 cd tests/nodejs-typescript && npm ci && npm test
+cd tests/nodejs-typescript && npm run test:types   # shipped .d.ts, skipLibCheck: false (no network)
 cd tests/browser-cdn && npm ci && npx playwright install chromium && npm run test
 ```
 

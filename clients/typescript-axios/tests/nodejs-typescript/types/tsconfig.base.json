@@ -1,0 +1,16 @@
+{
+  // Shared settings for the declaration checks run by `npm run test:types`.
+  // `skipLibCheck: false` is the whole point: with it on (as in the client's own
+  // tsconfig and this suite's tsconfig.json) TS2503 in the shipped .d.ts went unnoticed
+  // (issue #51). `types: []` keeps unrelated @types/* out of the check.
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": false,
+    "noEmit": true,
+    "types": []
+  },
+  "files": ["consumer.ts"]
+}
