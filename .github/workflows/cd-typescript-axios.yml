@@ -223,6 +223,12 @@ jobs:
           mode: firewall-free
       - run: sfw npm ci
         working-directory: clients/typescript-axios/tests/nodejs-typescript
+      # Type-check the shipped .d.ts from the outside with `skipLibCheck: false` under the
+      # module / moduleResolution settings consumers actually use (commonjs, node10, node16,
+      # bundler). Deterministic — no network — so it runs before the live-node suite. The
+      # client's own build uses skipLibCheck, which hid TS2503 in the CJS typings (#51).
+      - run: npm run test:types
+        working-directory: clients/typescript-axios/tests/nodejs-typescript
       - run: npm test
         working-directory: clients/typescript-axios/tests/nodejs-typescript
 

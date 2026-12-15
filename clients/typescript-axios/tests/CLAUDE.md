@@ -65,6 +65,13 @@ The fetch variant needs none of it either (it has no runtime dependencies).
 Subprojects:
 - `nodejs-javascript/` — CommonJS consumer, vitest. Run: `npm ci && npm test`.
 - `nodejs-typescript/` — TypeScript consumer, vitest. Run: `npm ci && npm test`.
+  `npm run test:types` additionally type-checks the copied package's shipped `.d.ts` from
+  `types/consumer.ts` with `skipLibCheck: false` under `module: commonjs` (TS default
+  resolution), `commonjs` + `node10` (the TS<=5 default), `node16` and `esnext` + `bundler`
+  (`types/tsconfig.*.json`). It is deterministic (compile only, never run) and runs in CI/CD
+  before the live suite. It exists because the client's own `tsconfig.json` uses
+  `skipLibCheck: true`, which hid 81 x TS2503 in the CJS typings from every check (#51).
+  Keep `skipLibCheck: false` there, and add a config when a consumer setup is reported broken.
 - `browser-cdn/` — loads the CDN bundle in a real browser via Playwright. CI runs it
   inside the `mcr.microsoft.com/playwright:<version>-noble` container, whose tag MUST
   match the `@playwright/test` / `playwright` version. That tag is **derived

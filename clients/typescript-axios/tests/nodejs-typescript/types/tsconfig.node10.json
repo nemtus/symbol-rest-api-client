@@ -1,0 +1,7 @@
+{
+  // `module: commonjs` as TypeScript <= 5.x resolves it by default (node10: "exports"
+  // ignored, axios's top-level `types` -> index.d.ts). This is the setup issue #51 was
+  // reported from; node10 is deprecated in TS 6, hence ignoreDeprecations.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "module": "commonjs", "moduleResolution": "node10", "ignoreDeprecations": "6.0" }
+}
