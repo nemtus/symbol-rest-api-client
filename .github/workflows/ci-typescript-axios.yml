@@ -71,7 +71,7 @@ jobs:
       # code-execution surface (`npm run test` / eslint / tsc / the generator all import
       # package code at runtime, and `ignore-scripts` only blocks install hooks), so any
       # job that installs must be firewall-protected.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall-free
       - run: sfw npm ci
@@ -126,7 +126,7 @@ jobs:
             ${{ runner.os }}-node-${{ matrix.node-version }}-axios-root-
       - run: npm audit --package-lock-only
       # Block malicious installs (Socket Firewall Free) — see the build job for rationale.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall-free
       - run: sfw npm ci
@@ -176,7 +176,7 @@ jobs:
       - run: npm audit --package-lock-only
         working-directory: clients/typescript-axios/tests/nodejs-javascript
       # Block malicious installs (Socket Firewall Free) — see the build job for rationale.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall-free
       - run: sfw npm ci
@@ -218,7 +218,7 @@ jobs:
       - run: npm audit --package-lock-only
         working-directory: clients/typescript-axios/tests/nodejs-typescript
       # Block malicious installs (Socket Firewall Free) — see the build job for rationale.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall-free
       - run: sfw npm ci
@@ -290,7 +290,7 @@ jobs:
       - run: npm audit --package-lock-only
         working-directory: clients/typescript-axios/tests/browser-cdn
       # Block malicious installs (Socket Firewall Free) — see the build job for rationale.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall-free
       - run: sfw npm ci
@@ -351,7 +351,7 @@ jobs:
             ${{ runner.os }}-node-26.x-axios-root-
       - run: npm audit --package-lock-only
       # Block malicious installs (Socket Firewall Free) — see the build job for rationale.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall-free
       - run: sfw npm ci
